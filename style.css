@@ -1,0 +1,50 @@
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#000;color:#f4f0ff;font:16px/1.6 system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;padding:14px;position:sticky;top:0;background:#000d}
+a{color:#7dd3fc;text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+.hero{min-height:88vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:48px;padding:40px 20px;background:linear-gradient(135deg,#000 0%,#2d0a4e 45%,#6a1b9a 78%,#38bdf8 115%)}
+h1{font-size:clamp(34px,7vw,64px);line-height:1.15}
+.roles{display:grid;font-size:clamp(22px,4vw,32px);font-weight:700;color:#bae6fd;margin:8px 0 22px}
+.roles span{grid-area:1/1;opacity:0;animation:show 9s infinite}
+.roles span:nth-child(2){animation-delay:3s}
+.roles span:nth-child(3){animation-delay:6s}
+@keyframes show{0%{opacity:0;transform:translateY(16px)}5%,30%{opacity:1;transform:none}35%,100%{opacity:0;transform:translateY(-16px)}}
+@media (prefers-reduced-motion:reduce){.roles{display:block}.roles span{display:block;animation:none;opacity:1}}
+.btn{display:inline-block;border:2px solid #7dd3fc;border-radius:30px;padding:9px 24px;color:#fff}
+.photo{width:250px;height:250px;border-radius:50%;background:#2d0a4e;display:grid;place-items:center;font-size:64px;overflow:hidden;box-shadow:0 0 60px #a855f7}
+.photo>*{grid-area:1/1}
+.photo img{width:100%;height:100%;object-fit:cover}
+section{max-width:860px;margin:auto;padding:56px 20px}
+h2{font-size:30px;margin-bottom:18px;color:#c084fc}
+.project{border-left:3px solid #7e22ce;padding:4px 0 4px 18px;margin-bottom:24px}
+nav button{display:none}nav a.on{color:#fff;font-weight:700}main{min-height:80vh}.project a{display:inline-block;margin-top:6px}
+@media(max-width:560px){nav button{display:block;background:none;border:1px solid #7dd3fc;border-radius:8px;color:#fff;padding:6px 14px}nav a{display:none;width:100%;text-align:center}nav.open a{display:block}}
+.photo{position:relative;overflow:visible;flex-shrink:0}
+.photo img{border-radius:50%}
+.photo::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:conic-gradient(transparent 0 35%,#a855f7,#38bdf8);-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(closest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.photo::before{animation:none}}
+
+body{background:radial-gradient(circle at 85% 10%,#3b0764,#000 45%) fixed #000}
+h2{background:linear-gradient(90deg,#c084fc,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+section p{margin-bottom:14px}
+section.wide{max-width:1080px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0}
+.card,.project{background:#12071f;border:1px solid #6b21a8;border-radius:16px;padding:18px;overflow-wrap:anywhere;transition:.3s}
+.card:hover,.project:hover{transform:translateY(-6px);border-color:#38bdf8;box-shadow:0 10px 30px #7e22ce88}
+.work{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.work .project{grid-column:span 2;margin:0}
+.work .project:nth-child(4){grid-column:2/span 2}
+.work img{width:100%;border-radius:10px;display:block;margin-bottom:12px}
+@media(max-width:760px){.work{grid-template-columns:1fr}.work .project,.work .project:nth-child(4){grid-column:auto}}
+.cv{position:relative;display:inline-block;overflow:hidden;margin-top:12px;padding:12px 38px;border:2px solid #a855f7;border-radius:40px;color:#fff;font-weight:700;transition:.35s}
+.cv::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#7e22ce,#38bdf8);transform:translateX(-101%);transition:.4s}
+.cv span{position:relative}
+.cv:hover,.cv:focus-visible{letter-spacing:3px;text-decoration:none;box-shadow:0 0 28px #38bdf8;transform:scale(1.06)}
+.cv:hover::before,.cv:focus-visible::before{transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:12px}
+.chips li{border:1px solid #38bdf8;border-radius:20px;padding:4px 12px;font-size:14px;transition:.25s}
+.chips li:hover{background:linear-gradient(90deg,#7e22ce,#38bdf8);transform:scale(1.08)}
